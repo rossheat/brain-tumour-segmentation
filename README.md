@@ -2,20 +2,6 @@
 
 This project implements a 3D convolutional U-Net pipeline for multimodal brain tumour segmentation on the BraTS 2020 dataset using `keras` with the `torch` backend.
 
-## Model
-
-The network is a 3D U-Net with:
-
-- 4 input channels, one per MRI modality
-- Two encoder stages
-- A bottleneck block
-- Two decoder stages with skip connections
-- Voxelwise four-class prediction
-
-Architecture diagram:
-
-![3D U-Net architecture](assets/brats_3d_showcase/figures/model_architecture.png)
-
 ## Dataset
 
 This project uses the [BraTS2020 multimodal MRI dataset](https://www.kaggle.com/datasets/awsaf49/brats20-dataset-training-validation?resource=download).
@@ -35,7 +21,19 @@ BraTS labels are:
 - `2`: Peritumoral edema (`ED`)
 - `4`: Gadolinium-enhancing tumour (`ET`)
 
-For training, labels are remapped from `{0, 1, 2, 4}` to `{0, 1, 2, 3}` and mapped back to the BraTS convention during export.
+## Model
+
+The network is a 3D U-Net with:
+
+- 4 input channels, one per MRI modality
+- Two encoder stages
+- A bottleneck block
+- Two decoder stages with skip connections
+- Voxelwise four-class prediction
+
+Architecture diagram:
+
+![3D U-Net architecture](assets/brats_3d_showcase/figures/model_architecture.png)
 
 ## Preprocessing
 
